@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Scaling Online Tournaments – Sathish Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#C9A84C;--gold-light:#E2C07A;--gold-dark:#A07830;--cream:#FAF6EE;--cream-dark:#F0E8D8;--cream-deeper:#E8DCC8;--text-dark:#1A1208;--text-mid:#3D2E14;--text-light:#7A6440;--white:#FEFCF8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);}
+
+.back-btn{position:fixed;top:20px;left:24px;z-index:100;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--gold);color:white;text-decoration:none;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;transition:background 0.2s;}
+.back-btn:hover{background:var(--gold-dark);}
+
+.hero{padding:120px 8% 70px;background:linear-gradient(135deg,#1A1208 0%,#2A1A08 100%);color:var(--cream);position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);pointer-events:none;}
+.blog-cat{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:900;line-height:1.12;margin-bottom:1.5rem;max-width:780px;}
+.meta{font-size:0.8rem;color:rgba(250,246,238,0.45);letter-spacing:1px;}
+.medium-link{display:inline-flex;align-items:center;gap:6px;margin-top:1.2rem;font-size:0.78rem;color:var(--gold-light);text-decoration:none;letter-spacing:1px;border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:2px;transition:border-color 0.2s;}
+.medium-link:hover{border-color:var(--gold);}
+
+.article{max-width:780px;margin:0 auto;padding:64px 8%;}
+
+.article h2{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--text-dark);margin:2.8rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--cream-deeper);}
+.article h2 span{color:var(--gold);}
+
+.article p{font-size:0.97rem;line-height:1.85;color:var(--text-mid);margin-bottom:1.1rem;}
+
+.article blockquote{border-left:3px solid var(--gold);padding:0.6rem 0 0.6rem 1.5rem;margin:1.8rem 0;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--text-light);}
+
+ul.styled{list-style:none;margin:0.5rem 0 1.2rem;}
+ul.styled li{font-size:0.95rem;line-height:1.75;color:var(--text-mid);padding-left:1.3rem;position:relative;margin-bottom:0.5rem;}
+ul.styled li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:0.7rem;top:5px;}
+
+.formula-box{background:var(--text-dark);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:1.2rem 1.5rem;margin:1.5rem 0;}
+.formula-box code{font-family:'Courier New',monospace;font-size:0.95rem;color:var(--gold-shine, #F0D48A);display:block;margin-bottom:0.4rem;}
+.formula-box .formula-note{font-size:0.82rem;color:rgba(250,246,238,0.5);}
+
+.impact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;background:var(--white);border:1px solid var(--cream-deeper);border-radius:4px;padding:1.5rem;margin:2rem 0;}
+.impact-strip .imp{text-align:center;}
+.impact-strip .imp-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold);display:block;}
+.impact-strip .imp-lbl{font-size:0.68rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-light);}
+
+.arch-wrap{background:var(--cream-dark);border:1px solid var(--cream-deeper);border-radius:4px;padding:2rem;margin:1.8rem 0;}
+.arch-wrap svg{width:100%;max-width:720px;display:block;margin:0 auto;}
+
+.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0;}
+.challenge-card{padding:1.1rem 1.3rem;border-radius:4px;}
+.challenge-card.pain{background:rgba(200,80,60,0.07);border-left:3px solid #C85040;}
+.challenge-card.pain .c-head{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:#C85040;font-weight:600;margin-bottom:0.4rem;}
+.challenge-card.fix{background:rgba(201,168,76,0.07);border-left:3px solid var(--gold);}
+.challenge-card.fix .c-head{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dark);font-weight:600;margin-bottom:0.4rem;}
+.challenge-card p{font-size:0.85rem;line-height:1.6;color:var(--text-mid);margin:0;}
+
+.closing-box{background:var(--text-dark);border-radius:4px;padding:2rem;margin:2.5rem 0;text-align:center;}
+.closing-box p{color:rgba(250,246,238,0.7);font-size:0.95rem;line-height:1.75;margin-bottom:1rem;}
+.closing-box a{display:inline-block;padding:11px 28px;background:var(--gold);color:var(--text-dark);font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;text-decoration:none;border-radius:2px;transition:background 0.2s;}
+.closing-box a:hover{background:var(--gold-light);}
+
+@media(max-width:600px){
+  .impact-strip{grid-template-columns:1fr 1fr;}
+  .challenge-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<a href="index.html#blog" class="back-btn">← Back to Portfolio</a>
+
+<div class="hero">
+  <div class="blog-cat">Distributed Systems · Tournament Architecture · Real-Time Scale</div>
+  <h1>Scaling Online Tournaments: Our Journey from a Single Node to a Sharded Architecture</h1>
+  <div class="meta">By Sathish Kumar · 7 min read · Architecture Deep Dive</div>
+  <a href="https://medium.com/@satishkumar.tammali/scaling-online-tournaments-our-journey-from-a-single-node-to-a-sharded-architecture-8e664094a737" target="_blank" class="medium-link">↗ Read on Medium</a>
+</div>
+
+<div class="article">
+
+  <p>We had a tournament engine that could handle up to 35,000 players — but it ran entirely on a single server. As the player base grew and expectations shifted toward real-time competitive experiences, the monolithic setup became a hard ceiling. So we built something new: a distributed tournament architecture powered by sharding.</p>
+
+  <h2>The Problem We <span>Set Out to Solve</span></h2>
+  <p>The goal was simple to state, hard to achieve — support any number of players in a single tournament without being bottlenecked by one machine's resources.</p>
+  <ul class="styled">
+    <li>Scale horizontally with player registrations</li>
+    <li>Maintain liquidity throughout the tournament lifecycle</li>
+    <li>Be fault-tolerant and deployment-friendly</li>
+  </ul>
+
+  <h2>The <span>Architecture</span></h2>
+  <p>We introduced a <strong>master-worker model</strong> backed by RabbitMQ for internal communication. A Master Node acts as the orchestrator — determining the number of Tournament Worker Nodes based on registration count, and designating a <em>Priority Node</em> where the tournament ultimately converges and completes. RabbitMQ provides reliable, decoupled messaging between the master and all worker nodes.</p>
+
+  <div class="arch-wrap">
+    <svg viewBox="0 0 720 430" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 Z" fill="#C9A84C"/>
+        </marker>
+        <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 Z" fill="#C85040"/>
+        </marker>
+      </defs>
+
+      <!-- Title -->
+      <text x="360" y="28" text-anchor="middle" font-size="14" fill="#C9A84C" font-family="Playfair Display,serif" font-weight="700">Distributed Tournament Architecture</text>
+      <line x1="60" y1="40" x2="660" y2="40" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+
+      <!-- Players / Registrations -->
+      <rect x="20" y="60" width="100" height="40" rx="4" fill="#C9A84C"/>
+      <text x="70" y="84" text-anchor="middle" font-size="11" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Registrations</text>
+      <line x1="120" y1="80" x2="168" y2="80" stroke="#C9A84C" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Master Node -->
+      <rect x="168" y="52" width="140" height="56" rx="6" fill="#1A1208" stroke="#C9A84C" stroke-width="2"/>
+      <text x="238" y="76" text-anchor="middle" font-size="12" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="700">Master Node</text>
+      <text x="238" y="94" text-anchor="middle" font-size="9" fill="rgba(240,212,138,0.65)" font-family="DM Sans,sans-serif">Orchestrator · Node Allocator</text>
+
+      <!-- RabbitMQ Bus -->
+      <rect x="168" y="148" width="380" height="34" rx="17" fill="#A07830"/>
+      <text x="358" y="170" text-anchor="middle" font-size="11" fill="white" font-family="DM Sans,sans-serif" font-weight="600">RabbitMQ Message Bus</text>
+      <line x1="238" y1="108" x2="238" y2="148" stroke="#C9A84C" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+      <line x1="358" y1="108" x2="358" y2="148" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+      <!-- Worker Node 1 -->
+      <rect x="90" y="220" width="110" height="52" rx="4" fill="#3D2E14" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <text x="145" y="242" text-anchor="middle" font-size="10" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="600">Worker Node 1</text>
+      <text x="145" y="257" text-anchor="middle" font-size="8" fill="rgba(240,212,138,0.55)" font-family="DM Sans,sans-serif">~players/N</text>
+      <line x1="210" y1="182" x2="180" y2="220" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+      <!-- Worker Node 2 -->
+      <rect x="248" y="220" width="110" height="52" rx="4" fill="#3D2E14" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <text x="303" y="242" text-anchor="middle" font-size="10" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="600">Worker Node 2</text>
+      <text x="303" y="257" text-anchor="middle" font-size="8" fill="rgba(240,212,138,0.55)" font-family="DM Sans,sans-serif">~players/N</text>
+      <line x1="303" y1="182" x2="303" y2="220" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+      <!-- Worker Node N -->
+      <rect x="406" y="220" width="110" height="52" rx="4" fill="#3D2E14" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+      <text x="461" y="242" text-anchor="middle" font-size="10" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="600">Worker Node N</text>
+      <text x="461" y="257" text-anchor="middle" font-size="8" fill="rgba(240,212,138,0.55)" font-family="DM Sans,sans-serif">~players/N</text>
+      <line x1="460" y1="182" x2="461" y2="220" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+      <text x="390" y="248" text-anchor="middle" font-size="14" fill="rgba(201,168,76,0.4)" font-family="DM Sans,sans-serif">···</text>
+
+      <!-- Priority Node (special) -->
+      <rect x="560" y="212" width="130" height="68" rx="6" fill="#1A1208" stroke="#C9A84C" stroke-width="2"/>
+      <text x="625" y="237" text-anchor="middle" font-size="11" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="700">Priority Node</text>
+      <text x="625" y="252" text-anchor="middle" font-size="9" fill="rgba(240,212,138,0.7)" font-family="DM Sans,sans-serif">Final Convergence</text>
+      <text x="625" y="266" text-anchor="middle" font-size="9" fill="rgba(240,212,138,0.7)" font-family="DM Sans,sans-serif">Tournament Completes Here</text>
+      <line x1="548" y1="170" x2="600" y2="212" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+      <!-- Player Migration arrows -->
+      <path d="M200 272 Q280 310 560 260" stroke="#C85040" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+      <path d="M358 272 Q420 300 560 262" stroke="#C85040" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+
+      <!-- Migration label -->
+      <rect x="200" y="318" width="220" height="38" rx="4" fill="rgba(200,80,60,0.08)" stroke="rgba(200,80,60,0.25)" stroke-width="1"/>
+      <text x="310" y="334" text-anchor="middle" font-size="10" fill="#C85040" font-family="DM Sans,sans-serif" font-weight="600">Dynamic Player Migration</text>
+      <text x="310" y="349" text-anchor="middle" font-size="9" fill="rgba(200,80,60,0.7)" font-family="DM Sans,sans-serif">Triggered when node count &lt; threshold</text>
+
+      <!-- Deploy strategy box -->
+      <rect x="60" y="375" width="260" height="42" rx="4" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+      <text x="190" y="392" text-anchor="middle" font-size="10" fill="#A07830" font-family="DM Sans,sans-serif" font-weight="600">Zero-Downtime Deployment</text>
+      <text x="190" y="408" text-anchor="middle" font-size="9" fill="rgba(160,120,48,0.8)" font-family="DM Sans,sans-serif">Deploy idle nodes first · then active-excluded nodes</text>
+
+      <!-- Scale box -->
+      <rect x="460" y="375" width="230" height="42" rx="4" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+      <text x="575" y="392" text-anchor="middle" font-size="10" fill="#A07830" font-family="DM Sans,sans-serif" font-weight="600">Scale Achieved</text>
+      <text x="575" y="408" text-anchor="middle" font-size="9" fill="rgba(160,120,48,0.8)" font-family="DM Sans,sans-serif">120,000+ concurrent tournament players</text>
+    </svg>
+  </div>
+
+  <h2>Player Movement <span>Logic</span></h2>
+  <p>As players get eliminated, nodes become sparsely populated. To prevent liquidity issues — where too few players remain on a node to form good matches — the system dynamically migrates players toward the Priority Node using a threshold formula:</p>
+
+  <div class="formula-box">
+    <code>Trigger threshold = each_node_player_count / number_of_nodes</code>
+    <code>Example: 10,000 players ÷ 5 nodes = 2,000 per node</code>
+    <div class="formula-note">Migration kicks in when a node's active count drops below ~400 — coordinated by the Master, executed without disrupting active games.</div>
+  </div>
+
+  <p>The Master coordinates all migrations in a controlled sequence, ensuring fair matchmaking and balanced load across the remaining active nodes until play converges on the Priority Node.</p>
+
+  <h2>Deployment <span>Strategy</span></h2>
+  <p>Running a live tournament 24/7 means you can never just take everything down. We designed a staged rollout: deploy to all nodes <em>not</em> running active tournaments first (during low-peak hours), then follow up on the previously excluded nodes once their tournaments wrap. Zero downtime, even at scale.</p>
+
+  <h2>Scale <span>Achieved</span></h2>
+  <div class="impact-strip">
+    <div class="imp"><span class="imp-num">120K+</span><span class="imp-lbl">Concurrent Players</span></div>
+    <div class="imp"><span class="imp-num">340%</span><span class="imp-lbl">Capacity Increase</span></div>
+    <div class="imp"><span class="imp-num">0</span><span class="imp-lbl">Downtime on Deploy</span></div>
+  </div>
+
+  <h2>Challenges <span>We Faced</span></h2>
+  <div class="challenge-grid">
+    <div class="challenge-card pain">
+      <div class="c-head">Pain Point</div>
+      <p>Nodes had to stay alive even during off-peak hours, adding infrastructure cost with no active load.</p>
+    </div>
+    <div class="challenge-card pain">
+      <div class="c-head">Pain Point</div>
+      <p>If 2–3 nodes failed mid-tournament, all migrating players flooded the Priority Node, causing overload.</p>
+    </div>
+    <div class="challenge-card fix">
+      <div class="c-head">Next Step</div>
+      <p>Auto-scaling policies to spin nodes up on demand and terminate them post-migration.</p>
+    </div>
+    <div class="challenge-card fix">
+      <div class="c-head">Next Step</div>
+      <p>Circuit-breaker and backpressure patterns on the Priority Node to handle sudden traffic spikes gracefully.</p>
+    </div>
+  </div>
+
+  <h2>What's <span>Coming Next</span></h2>
+  <p>After years running this architecture in production, we're now building a next-generation tournament system — auto-scalable, more fault-tolerant, and significantly easier to operate. The lessons from the sharded model directly inform every design decision in the new system.</p>
+
+  <div class="closing-box">
+    <p>If you're interested in distributed systems, real-time game platforms, or large-scale architecture — stay tuned. The best is yet to come.</p>
+    <a href="https://medium.com/@satishkumar.tammali" target="_blank">Follow on Medium →</a>
+  </div>
+
+</div>
+</body>
+</html>

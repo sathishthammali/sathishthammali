@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Anti-Fraud Detection – Sathish Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#C9A84C;--gold-light:#E2C07A;--gold-dark:#A07830;--cream:#FAF6EE;--cream-dark:#F0E8D8;--cream-deeper:#E8DCC8;--text-dark:#1A1208;--text-mid:#3D2E14;--text-light:#7A6440;--white:#FEFCF8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);}
+.back-btn{position:fixed;top:20px;left:24px;z-index:100;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--gold);color:white;text-decoration:none;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;transition:background 0.2s;}
+.back-btn:hover{background:var(--gold-dark);}
+.hero{padding:100px 8% 60px;background:linear-gradient(135deg,#1A1208 0%,#3D2E14 100%);color:var(--cream);}
+.project-tag{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.1;margin-bottom:1rem;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:rgba(250,246,238,0.7);margin-bottom:2rem;}
+.meta-pills{display:flex;flex-wrap:wrap;gap:0.6rem;}
+.meta-pill{font-size:0.75rem;padding:6px 14px;border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);border-radius:20px;}
+.content{max-width:960px;margin:0 auto;padding:60px 8%;}
+.section{margin-bottom:3rem;}
+.section h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--text-dark);margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:2px solid var(--cream-deeper);}
+.section h2 span{color:var(--gold);}
+.section p{font-size:0.95rem;line-height:1.8;color:var(--text-mid);margin-bottom:1rem;}
+ul.styled{list-style:none;padding:0;}
+ul.styled li{font-size:0.92rem;line-height:1.7;color:var(--text-mid);padding-left:1.2rem;position:relative;margin-bottom:0.5rem;}
+ul.styled li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:0.7rem;top:4px;}
+.arch-svg-wrap{background:var(--cream-dark);border:1px solid var(--cream-deeper);border-radius:4px;padding:2rem;margin:1.5rem 0;}
+.tech-grid{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem;}
+.tech-tag{font-size:0.78rem;padding:5px 14px;background:var(--cream-dark);border:1px solid var(--cream-deeper);color:var(--text-mid);border-radius:20px;}
+</style>
+</head>
+<body>
+<a href="index.html#projects" class="back-btn">← Back to Portfolio</a>
+<div class="hero">
+  <div class="project-tag">Real-Time Analytics · Security · Platform Integrity</div>
+  <h1>Anti-Fraud Detection<br>System</h1>
+  <div class="hero-sub">Real-time player behaviour analysis with zero manual review</div>
+  <div class="meta-pills"><span class="meta-pill">Java</span><span class="meta-pill">Spring Boot</span><span class="meta-pill">Rule Engine</span><span class="meta-pill">Real-Time Analytics</span><span class="meta-pill">Game Integrity</span></div>
+</div>
+<div class="content">
+  <div class="section">
+    <h2>Project <span>Overview</span></h2>
+    <p>At 1.5M+ daily games involving real money, fraud is a critical threat — not just to revenue but to platform trust. I designed and championed this real-time fraud detection engine from scratch, defining the majority of detection rules and the overall system architecture.</p>
+    <p>The system analyses every card transaction and player interaction in real time, detecting collusion, chip-dumping, and bot activity, then automatically eliminates fraudulent players during active gameplay — no manual review queue, no delay.</p>
+  </div>
+  <div class="section">
+    <h2>Architecture <span>Diagram</span></h2>
+    <div class="arch-svg-wrap">
+      <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 Z" fill="#C9A84C"/></marker></defs>
+        <text x="360" y="30" text-anchor="middle" font-size="15" fill="#C9A84C" font-family="Playfair Display,serif" font-weight="700">Real-Time Anti-Fraud Detection Pipeline</text>
+        <!-- Game events -->
+        <rect x="20" y="140" width="90" height="60" rx="4" fill="#C9A84C"/>
+        <text x="65" y="164" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Game</text>
+        <text x="65" y="178" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Events</text>
+        <text x="65" y="192" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.8)" font-family="DM Sans,sans-serif">1.5M/day</text>
+        <line x1="110" y1="170" x2="155" y2="170" stroke="#C9A84C" stroke-width="2" marker-end="url(#arr)"/>
+        <!-- Stream processor -->
+        <rect x="155" y="128" width="110" height="84" rx="4" fill="#A07830"/>
+        <text x="210" y="154" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Event Stream</text>
+        <text x="210" y="168" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Processor</text>
+        <text x="210" y="184" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)" font-family="DM Sans,sans-serif">Transaction patterns</text>
+        <text x="210" y="196" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)" font-family="DM Sans,sans-serif">Timing anomalies</text>
+        <text x="210" y="208" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.75)" font-family="DM Sans,sans-serif">Interaction graphs</text>
+        <line x1="265" y1="170" x2="305" y2="170" stroke="#C9A84C" stroke-width="2" marker-end="url(#arr)"/>
+        <!-- Rule Engine -->
+        <rect x="305" y="100" width="130" height="140" rx="6" fill="#1A1208" stroke="#C9A84C" stroke-width="1.5"/>
+        <text x="370" y="130" text-anchor="middle" font-size="12" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="700">Rule Engine</text>
+        <rect x="318" y="140" width="104" height="22" rx="3" fill="rgba(201,168,76,0.15)"/>
+        <text x="370" y="155" text-anchor="middle" font-size="9" fill="#E2C07A" font-family="DM Sans,sans-serif">Collusion Detection</text>
+        <rect x="318" y="168" width="104" height="22" rx="3" fill="rgba(201,168,76,0.15)"/>
+        <text x="370" y="183" text-anchor="middle" font-size="9" fill="#E2C07A" font-family="DM Sans,sans-serif">Chip-Dumping Rules</text>
+        <rect x="318" y="196" width="104" height="22" rx="3" fill="rgba(201,168,76,0.15)"/>
+        <text x="370" y="211" text-anchor="middle" font-size="9" fill="#E2C07A" font-family="DM Sans,sans-serif">Bot Activity Patterns</text>
+        <line x1="435" y1="155" x2="480" y2="130" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <line x1="435" y1="170" x2="480" y2="170" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <line x1="435" y1="185" x2="480" y2="210" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <!-- Actions -->
+        <rect x="480" y="110" width="110" height="36" rx="4" fill="#2A1A08" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+        <text x="535" y="132" text-anchor="middle" font-size="10" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="600">Flag Player</text>
+        <rect x="480" y="152" width="110" height="36" rx="4" fill="#2A1A08" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+        <text x="535" y="174" text-anchor="middle" font-size="10" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="600">Auto-Eliminate</text>
+        <rect x="480" y="194" width="110" height="36" rx="4" fill="#2A1A08" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+        <text x="535" y="216" text-anchor="middle" font-size="10" fill="#F0D48A" font-family="DM Sans,sans-serif" font-weight="600">Alert & Log</text>
+        <!-- Feedback -->
+        <rect x="610" y="140" width="90" height="60" rx="4" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+        <text x="655" y="162" text-anchor="middle" font-size="9" fill="#A07830" font-family="DM Sans,sans-serif" font-weight="600">Enforcement</text>
+        <text x="655" y="176" text-anchor="middle" font-size="9" fill="#A07830" font-family="DM Sans,sans-serif">Closed Loop</text>
+        <text x="655" y="190" text-anchor="middle" font-size="8" fill="rgba(160,120,48,0.7)" font-family="DM Sans,sans-serif">No Manual Review</text>
+        <line x1="590" y1="170" x2="610" y2="170" stroke="#C9A84C" stroke-width="1.5" marker-end="url(#arr)"/>
+        <!-- Bottom label -->
+        <text x="360" y="300" text-anchor="middle" font-size="11" fill="#7A6440" font-family="DM Sans,sans-serif">Real-time analysis of transaction sequences, timing anomalies &amp; player interaction graphs</text>
+        <text x="360" y="318" text-anchor="middle" font-size="10" fill="#A07830" font-family="DM Sans,sans-serif">Significantly reduced fraud-driven revenue leakage · Improved game integrity platform-wide</text>
+      </svg>
+    </div>
+  </div>
+  <div class="section">
+    <h2>Detection <span>Rules Designed</span></h2>
+    <ul class="styled">
+      <li><strong>Collusion detection:</strong> Correlates transaction sequences across multiple players at the same table, identifying coordinated card-dumping patterns over multiple games.</li>
+      <li><strong>Chip-dumping:</strong> Monitors chip flow velocity and directional patterns — flags when one player consistently loses chips to the same opponent across sessions.</li>
+      <li><strong>Bot activity:</strong> Analyses timing patterns of actions (too-perfect response times, identical decision trees) combined with win-rate anomalies to identify automated players.</li>
+      <li><strong>Interaction graph analysis:</strong> Builds player-to-player relationship graphs over time, detecting suspicious recurring pairings that indicate coordinated fraudulent play.</li>
+    </ul>
+  </div>
+  <div class="section">
+    <h2>Tech <span>Stack</span></h2>
+    <div class="tech-grid"><span class="tech-tag">Java</span><span class="tech-tag">Spring Boot</span><span class="tech-tag">Rule Engine</span><span class="tech-tag">Real-Time Analytics</span><span class="tech-tag">Event Streaming</span></div>
+  </div>
+</div>
+</body>
+</html>
