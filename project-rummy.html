@@ -33,6 +33,30 @@ ul.styled li::before{content:'▸';position:absolute;left:0;color:var(--gold);fo
 .arch-frame img{width:100%;height:auto;display:block;}
 .tech-grid{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.8rem;}
 .tech-tag{font-size:0.78rem;padding:5px 14px;background:var(--cream-dark);border:1px solid var(--cream-deeper);color:var(--text-mid);border-radius:20px;}
+
+  @media(max-width:768px){
+    .back-btn { top:12px; left:12px; padding:8px 14px; font-size:0.72rem; }
+    .hero { padding:80px 6% 40px; }
+    h1 { font-size:clamp(1.6rem,7vw,2.5rem); }
+    .hero-sub { font-size:1.1rem; }
+    .impact-bar { grid-template-columns:repeat(2,1fr); gap:1rem; padding:1.2rem; }
+    .content { padding:40px 6%; }
+    .arch-svg-wrap { padding:1rem; }
+    .arch-svg-wrap svg { width:100%; }
+    .tech-grid { gap:0.4rem; }
+    .challenge-grid { grid-template-columns:1fr; }
+    .impact-strip { grid-template-columns:1fr 1fr; }
+    .formula-box { padding:1rem 1.2rem; }
+    .closing-box { padding:1.5rem; }
+    .article { padding:40px 6%; }
+    .article h2 { font-size:1.3rem; }
+  }
+  @media(max-width:480px){
+    .impact-bar { grid-template-columns:1fr 1fr; }
+    .hero { padding:70px 5% 30px; }
+    h1 { font-size:1.6rem; }
+  }
+
 </style>
 </head>
 <body>

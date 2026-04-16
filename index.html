@@ -139,6 +139,61 @@
   @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
   .hero-left > *, .hero-right > * { opacity:0; animation:fadeUp 0.7s ease forwards; }
   .hero-eyebrow{animation-delay:0.1s} .hero-name{animation-delay:0.25s} .hero-tagline{animation-delay:0.4s} .hero-cta{animation-delay:0.6s} .hero-right{animation-delay:0.3s}
+
+  /* ── MOBILE RESPONSIVE ── */
+  @media(max-width:768px){
+
+    /* Nav - hide links, show hamburger */
+    nav { padding:0 5%; }
+    .nav-links { display:none; }
+    .nav-logo { font-size:1.1rem; }
+
+    /* Hero - stack vertically */
+    #hero { padding:90px 6% 50px; }
+    .hero-inner { flex-direction:column; gap:2rem; align-items:flex-start; }
+    .hero-left { min-width:unset; width:100%; }
+    .hero-right { flex-direction:row; flex-wrap:wrap; gap:0.8rem; width:100%; }
+    .stat-card { min-width:calc(50% - 0.4rem); flex:1; padding:0.8rem 1rem; }
+    .stat-num { font-size:1.5rem; }
+    .hero-name { font-size:clamp(2.4rem,10vw,3.5rem); }
+    .hero-tagline { font-size:0.92rem; }
+    .hero-cta { width:100%; text-align:center; padding:14px 20px; }
+
+    /* Sections padding */
+    section { padding:60px 6%; }
+    .section-title { font-size:1.8rem; margin-bottom:2rem; }
+
+    /* Experience */
+    .exp-block { padding:1.5rem; }
+    .exp-block-header { flex-direction:column; gap:0.6rem; }
+    .exp-role { font-size:1.3rem; }
+
+    /* Projects & Blog grid - single column on mobile */
+    .grid-3 { grid-template-columns:1fr; gap:1.2rem; }
+    .card-diagram { min-height:160px; }
+
+    /* Skills grid */
+    .skills-grid { grid-template-columns:1fr; }
+
+    /* Contact */
+    .contact-grid { gap:2.5rem; }
+    #contact { padding:60px 6%; }
+
+    /* Footer */
+    footer { font-size:0.72rem; padding:1.2rem; }
+  }
+
+  @media(max-width:480px){
+    .hero-right { gap:0.6rem; }
+    .stat-card { min-width:calc(50% - 0.3rem); }
+    .stat-num { font-size:1.3rem; }
+    .hero-name { font-size:2.2rem; }
+    .exp-block { padding:1.2rem; }
+    .card-info { padding:1rem 1.1rem; }
+    .card-footer, .blog-card-footer { padding:0.8rem 1.1rem; }
+    .card-tech, .blog-meta { font-size:0.65rem; }
+  }
+
 </style>
 </head>
 <body>
